@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { apiDummy } from '../services/apiDummy.js';
-import { useCarritoStore } from '../store/useCarritoStore.js';
+import { useCarritoStore } from '../store/useCarritoStore.jsx';
 import { formatearPrecio } from '../utils/formato.js';
 
 
@@ -41,7 +41,6 @@ const CATEGORIAS = [
           signal: controlador.signal,
         });
 
-        // DummyJSON responde 
         const normalizados = respuesta.data.products.map((p) => ({
           id: `dj-${p.id}`, 
           titulo: p.title,
@@ -54,7 +53,6 @@ const CATEGORIAS = [
         setError(null);
       } catch (err) {
 
-        // axios peticiones canceladas
         if (!axios.isCancel(err)) {
           setError('No se pudieron cargar los productos. ' + err.message);
         }

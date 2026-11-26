@@ -3,17 +3,15 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 const BOTONES = [
     { texto: 'Inicio', ruta: '/', exacta: true },
-    { texto: 'Vitrina',ruta: '/vitrina', exacta: false },
+    { texto: 'Vitrina', ruta: '/catalogo', exacta: false },
     { texto: 'Carrito', ruta: '/compras', exacta: true },
     { texto: 'Resumen',ruta: '/compras/resumen', exacta: true },
 ];
 
 function Navbar() {
-    //CAMBIAR RUTA
   const navigate = useNavigate(); 
   const { pathname } = useLocation(); 
 
-  // BOTTON activo
   const estaActivo = (boton) =>
     boton.exacta ? pathname === boton.ruta : pathname.startsWith(boton.ruta);
 

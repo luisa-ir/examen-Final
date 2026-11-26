@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useCarritoStore } from '../store/useCarritoStore.js';
+import { useCarritoStore } from '../store/useCarritoStore.jsx';
 import { formatearPrecio } from '../utils/formato.js';
 
 const COSTO_ENVIO = 5;
@@ -13,8 +13,6 @@ function Resumen() {
     const envio = productos.length > 0 ? COSTO_ENVIO : 0;
     const total = subtotal + envio;
 
-    //borrar 
-    
     useEffect(() => {
     if (!mensaje) return; 
 
@@ -25,7 +23,6 @@ function Resumen() {
 }, [mensaje]);
 
      const finalizarCompra = () => {
-        //con zustand vaciarcarito
 
     setMensaje(`¡Gracias por tu compra de ${formatearPrecio(total)}! `);
     vaciarCarrito(); 

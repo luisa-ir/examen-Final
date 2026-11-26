@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import bannerCatalogo from '../assets/banner-catalogo.svg';
-import bannerCompras from '../assets/banner-compras.svg';
+import bannerCatalogo from '../assets/banner.catalogo.svg';
+import bannerCompras from '../assets/hero.png';
 
 function Inicio() {
   const navigate = useNavigate();
@@ -14,7 +14,6 @@ function Inicio() {
       </p>
 
       <div className="inicio__tarjetas">
-        {/* Tarjeta */}
         <article className="tarjeta-inicio">
           <img src={bannerCatalogo} alt="Vista previa del catálogo" />
           <h3>Catálogo</h3>

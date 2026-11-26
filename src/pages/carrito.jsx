@@ -1,17 +1,15 @@
 import { useNavigate } from 'react-router-dom';
-import { useCarritoStore } from '../store/useCarritoStore.js';
+import { useCarritoStore } from '../store/useCarritoStore.jsx';
 import { formatearPrecio } from '../utils/formato.js';
 
 function Carrito() {
   const navigate = useNavigate();
 
-  // un selector por cada cosa
   const productos = useCarritoStore((state) => state.productos);
   const sumarCantidad = useCarritoStore((state) => state.sumarCantidad);
   const restarCantidad = useCarritoStore((state) => state.restarCantidad);
   const eliminarProducto = useCarritoStore((state) => state.eliminarProducto);
 
-  // Carrito vacío
   if (productos.length === 0) {
     return (
       <div className="estado estado--vacio">
@@ -42,14 +40,13 @@ function Carrito() {
             <p>{formatearPrecio(producto.precio)} c/u</p>
           </div>
 
-          {/* Controles  */}
           <div className="contador">
             <button
               type="button"
               className="contador__btn"
               onClick={() => restarCantidad(producto.id)}
               aria-label="Restar una unidad">
-              
+              -
             </button>
             <span className="contador__valor">{producto.cantidad}</span>
             <button

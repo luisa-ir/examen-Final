@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import banner from '../assets/banner-catalogo.svg';
+import banner from '../assets/banner.catalogo.svg';
 
 function SectionCatalogo() {
   return (
@@ -20,7 +20,6 @@ function SectionCatalogo() {
         </NavLink>
       </div>
 
-      {/* ProductosFetch */}
       <div className="seccion__contenido">
         <Outlet />
       </div>

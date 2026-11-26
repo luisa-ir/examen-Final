@@ -1,9 +1,7 @@
-//import React from 'react'
-
 function Footer (){
     const anio = new Date().getFullYear();
   return (
-    <Footer>
+    <footer>
         <p>
         © {anio} Franci Yohana Rivera Anacona 3223898
       </p>
@@ -14,7 +12,7 @@ function Footer (){
       
       </p>
        
-    </Footer>
+    </footer>
   )
 }
 export default Footer;

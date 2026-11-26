@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import logo from '../assets/logo.svg';
-import { useCarritoStore } from '../store/useCarritoStore.js';
+import logo from '../assets/banner.catalogo.svg';
+import { useCarritoStore } from '../store/useCarritoStore.jsx';
 
 function Header() {
    const navigate = useNavigate();

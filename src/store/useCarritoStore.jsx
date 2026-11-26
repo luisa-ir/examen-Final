@@ -19,8 +19,6 @@ export const useCarritoStore = create((set) => ({
         productos: [...state.productos, { ...producto, cantidad: 1 }],
       };
     }),
-    
-    //sumar productos
     sumarCantidad: (id) =>
     set((state) => ({
       productos: state.productos.map((p) =>
@@ -28,16 +26,12 @@ export const useCarritoStore = create((set) => ({
       ),
     })),
 
-    //restar productos
-
     restarCantidad: (id) =>
     set((state) => ({
       productos: state.productos
         .map((p) => (p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p))
         .filter((p) => p.cantidad > 0),
     })),
-
-    //eliminar productos
 
     eliminarProducto: (id) =>
     set((state) => ({
