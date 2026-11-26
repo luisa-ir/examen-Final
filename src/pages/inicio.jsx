@@ -7,9 +7,9 @@ function Inicio() {
 
   return (
     <div className="inicio">
-      <h2 className="inicio__titulo">Bienvenido a Market SENA</h2>
+      <h2 className="inicio__titulo">Bienvenido a Merca cauca</h2>
       <p className="inicio__texto">
-        Explora productos reales traídos desde APIs libres, agrégalos a tu
+        Explora nuevos productos, agrégalos a tu
         carrito y revisa el resumen de tu compra.
       </p>
 
@@ -18,12 +18,10 @@ function Inicio() {
         <article className="tarjeta-inicio">
           <img src={bannerCatalogo} alt="Vista previa del catálogo" />
           <h3>Catálogo</h3>
-          <p>Productos con fetch (FakeStoreAPI) y con Axios (DummyJSON).</p>
           <button
             type="button"
             className="btn btn--primario"
-            onClick={() => navigate('/catalogo')}
-          >
+            onClick={() => navigate('/catalogo')}>
             Ver catálogo
           </button>
         </article>
