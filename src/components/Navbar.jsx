@@ -1,28 +1,32 @@
-//import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom';
 
-    const BOTONES = [
-        {texto 'Inicio' ruta '/' exacta:true },
-        {texto 'Vitrina' ruta '/Vitrina' exacta:true },
-        {texto 'Mi canasta' ruta '/Mi canasta' exacta:false },
-        {texto 'Mi pedido' ruta '/Mi pedido' exacta:true },
-    ];
 
-    function Navbar() {
-        const navigate = useNavigate(); 
-        const { pathname } = useLocation();
+const BOTONES = [
+    { texto: 'Inicio', ruta: '/', exacta: true },
+    { texto: 'Vitrina',ruta: '/vitrina', exacta: false },
+    { texto: 'Carrito', ruta: '/compras', exacta: true },
+    { texto: 'Resumen',ruta: '/compras/resumen', exacta: true },
+];
 
-        const estaActivo = (boton) =>
+function Navbar() {
+    //CAMBIAR RUTA
+  const navigate = useNavigate(); 
+  const { pathname } = useLocation(); 
+
+  // BOTTON activo
+  const estaActivo = (boton) =>
     boton.exacta ? pathname === boton.ruta : pathname.startsWith(boton.ruta);
 
   return (
-    <nav className="navbar" aria-label="PRINCIPAL">
+    <nav className="navbar" aria-label="Navegación principal">
       {BOTONES.map((boton) => (
         <button
           key={boton.ruta}
-           type="button"
-            className={`navbar__btn ${estaActivo(boton) ? 'navbar__btn--activo' : ''}`}
-          onClick={() => navigate(boton.ruta)}>
+          type="button"
+          
+          className={`navbar__btn ${estaActivo(boton) ? 'navbar__btn--activo' : ''}`}
+          onClick={() => navigate(boton.ruta)}
+        >
           <span aria-hidden="true">{boton.icono}</span> {boton.texto}
         </button>
       ))}
@@ -31,15 +35,3 @@ import { useNavigate, useLocation } from 'react-router-dom';
 }
 
 export default Navbar;
-
-
-
-
-
-
-
-
-
-
-
-
