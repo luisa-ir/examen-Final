@@ -10,7 +10,6 @@ const CATEGORIAS = [
     { valor: 'groceries', texto: 'Mercado' },
     { valor: 'beauty', texto: 'Belleza' },
     { valor: 'smartphones', texto: 'Celulares' },
-    { valor: 'laptops', texto: 'Portátiles' },
     { valor: 'home-decoration', texto: 'Hogar' },
 ];
 
@@ -97,7 +96,7 @@ const CATEGORIAS = [
           Cargando productos 
         </div>
       ) : error ? (
-        <div className="estado estado--error">⚠️ {error}</div>
+        <div className="estado estado--error"> {error}</div>
       ) : (
         <div className="grilla">
           {productos.map((producto) => (
